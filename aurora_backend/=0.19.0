@@ -1,0 +1,285 @@
+Collecting hdbscan
+  Downloading hdbscan-0.8.41.tar.gz (7.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 9.2 MB/s  0:00:00
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting faiss-cpu
+  Using cached faiss_cpu-1.13.2-cp310-abi3-macosx_14_0_arm64.whl.metadata (7.6 kB)
+Collecting umap-learn
+  Downloading umap_learn-0.5.11-py3-none-any.whl.metadata (26 kB)
+Collecting mne
+  Downloading mne-1.11.0-py3-none-any.whl.metadata (15 kB)
+Collecting antropy
+  Downloading antropy-0.1.9-py3-none-any.whl.metadata (6.6 kB)
+Collecting sqlalchemy
+  Using cached sqlalchemy-2.0.46-cp314-cp314-macosx_11_0_arm64.whl.metadata (9.5 kB)
+Collecting alembic
+  Downloading alembic-1.18.4-py3-none-any.whl.metadata (7.2 kB)
+Collecting aiosqlite
+  Downloading aiosqlite-0.22.1-py3-none-any.whl.metadata (4.3 kB)
+Requirement already satisfied: websockets in ./.venv/lib/python3.14/site-packages (16.0)
+Collecting python-multipart
+  Using cached python_multipart-0.0.22-py3-none-any.whl.metadata (1.8 kB)
+Collecting sentence-transformers
+  Downloading sentence_transformers-5.2.2-py3-none-any.whl.metadata (16 kB)
+Collecting langchain
+  Downloading langchain-1.2.10-py3-none-any.whl.metadata (5.7 kB)
+Collecting openai
+  Downloading openai-2.21.0-py3-none-any.whl.metadata (29 kB)
+Collecting tiktoken
+  Using cached tiktoken-0.12.0-cp314-cp314-macosx_11_0_arm64.whl.metadata (6.7 kB)
+Collecting rank-bm25
+  Downloading rank_bm25-0.2.2-py3-none-any.whl.metadata (3.2 kB)
+Collecting biopython
+  Downloading biopython-1.86-cp314-cp314-macosx_11_0_arm64.whl.metadata (13 kB)
+Collecting arxiv
+  Downloading arxiv-2.4.0-py3-none-any.whl.metadata (6.3 kB)
+Collecting requests
+  Using cached requests-2.32.5-py3-none-any.whl.metadata (4.9 kB)
+Collecting pytest
+  Using cached pytest-9.0.2-py3-none-any.whl.metadata (7.6 kB)
+Collecting pytest-asyncio
+  Downloading pytest_asyncio-1.3.0-py3-none-any.whl.metadata (4.1 kB)
+Requirement already satisfied: httpx in ./.venv/lib/python3.14/site-packages (0.28.1)
+Collecting prometheus-client
+  Downloading prometheus_client-0.24.1-py3-none-any.whl.metadata (2.1 kB)
+Collecting python-jose[cryptography]
+  Using cached python_jose-3.5.0-py2.py3-none-any.whl.metadata (5.5 kB)
+Collecting passlib[bcrypt]
+  Using cached passlib-1.7.4-py2.py3-none-any.whl.metadata (1.7 kB)
+Requirement already satisfied: numpy<3,>=1.20 in ./.venv/lib/python3.14/site-packages (from hdbscan) (2.4.2)
+Requirement already satisfied: scipy>=1.0 in ./.venv/lib/python3.14/site-packages (from hdbscan) (1.17.0)
+Requirement already satisfied: scikit-learn>=1.6 in ./.venv/lib/python3.14/site-packages (from hdbscan) (1.8.0)
+Requirement already satisfied: joblib>=1.0 in ./.venv/lib/python3.14/site-packages (from hdbscan) (1.5.3)
+Requirement already satisfied: packaging in ./.venv/lib/python3.14/site-packages (from faiss-cpu) (26.0)
+Collecting numba>=0.51.2 (from umap-learn)
+  Using cached numba-0.63.1-cp314-cp314-macosx_12_0_arm64.whl.metadata (2.9 kB)
+Collecting pynndescent>=0.5 (from umap-learn)
+  Downloading pynndescent-0.6.0-py3-none-any.whl.metadata (6.9 kB)
+Requirement already satisfied: tqdm in ./.venv/lib/python3.14/site-packages (from umap-learn) (4.67.3)
+Collecting decorator (from mne)
+  Using cached decorator-5.2.1-py3-none-any.whl.metadata (3.9 kB)
+Requirement already satisfied: jinja2 in ./.venv/lib/python3.14/site-packages (from mne) (3.1.6)
+Collecting lazy-loader>=0.3 (from mne)
+  Using cached lazy_loader-0.4-py3-none-any.whl.metadata (7.6 kB)
+Collecting matplotlib>=3.8 (from mne)
+  Using cached matplotlib-3.10.8-cp314-cp314-macosx_11_0_arm64.whl.metadata (52 kB)
+Collecting pooch>=1.5 (from mne)
+  Downloading pooch-1.9.0-py3-none-any.whl.metadata (10 kB)
+Requirement already satisfied: typing-extensions>=4.6.0 in ./.venv/lib/python3.14/site-packages (from sqlalchemy) (4.15.0)
+Collecting Mako (from alembic)
+  Using cached mako-1.3.10-py3-none-any.whl.metadata (2.9 kB)
+Collecting ecdsa!=0.15 (from python-jose[cryptography])
+  Using cached ecdsa-0.19.1-py2.py3-none-any.whl.metadata (29 kB)
+Collecting rsa!=4.1.1,!=4.4,<5.0,>=4.0 (from python-jose[cryptography])
+  Using cached rsa-4.9.1-py3-none-any.whl.metadata (5.6 kB)
+Collecting pyasn1>=0.5.0 (from python-jose[cryptography])
+  Using cached pyasn1-0.6.2-py3-none-any.whl.metadata (8.4 kB)
+Collecting cryptography>=3.4.0 (from python-jose[cryptography])
+  Using cached cryptography-46.0.5-cp311-abi3-macosx_10_9_universal2.whl.metadata (5.7 kB)
+Collecting bcrypt>=3.1.0 (from passlib[bcrypt])
+  Using cached bcrypt-5.0.0-cp39-abi3-macosx_10_12_universal2.whl.metadata (10 kB)
+Requirement already satisfied: transformers<6.0.0,>=4.41.0 in ./.venv/lib/python3.14/site-packages (from sentence-transformers) (5.1.0)
+Requirement already satisfied: huggingface-hub>=0.20.0 in ./.venv/lib/python3.14/site-packages (from sentence-transformers) (1.4.1)
+Requirement already satisfied: torch>=1.11.0 in ./.venv/lib/python3.14/site-packages (from sentence-transformers) (2.10.0)
+Requirement already satisfied: pyyaml>=5.1 in ./.venv/lib/python3.14/site-packages (from transformers<6.0.0,>=4.41.0->sentence-transformers) (6.0.3)
+Requirement already satisfied: regex!=2019.12.17 in ./.venv/lib/python3.14/site-packages (from transformers<6.0.0,>=4.41.0->sentence-transformers) (2026.1.15)
+Requirement already satisfied: tokenizers<=0.23.0,>=0.22.0 in ./.venv/lib/python3.14/site-packages (from transformers<6.0.0,>=4.41.0->sentence-transformers) (0.22.2)
+Requirement already satisfied: typer-slim in ./.venv/lib/python3.14/site-packages (from transformers<6.0.0,>=4.41.0->sentence-transformers) (0.23.1)
+Requirement already satisfied: safetensors>=0.4.3 in ./.venv/lib/python3.14/site-packages (from transformers<6.0.0,>=4.41.0->sentence-transformers) (0.7.0)
+Requirement already satisfied: filelock in ./.venv/lib/python3.14/site-packages (from huggingface-hub>=0.20.0->sentence-transformers) (3.24.0)
+Requirement already satisfied: fsspec>=2023.5.0 in ./.venv/lib/python3.14/site-packages (from huggingface-hub>=0.20.0->sentence-transformers) (2026.2.0)
+Requirement already satisfied: hf-xet<2.0.0,>=1.2.0 in ./.venv/lib/python3.14/site-packages (from huggingface-hub>=0.20.0->sentence-transformers) (1.2.0)
+Requirement already satisfied: shellingham in ./.venv/lib/python3.14/site-packages (from huggingface-hub>=0.20.0->sentence-transformers) (1.5.4)
+Requirement already satisfied: anyio in ./.venv/lib/python3.14/site-packages (from httpx) (4.12.1)
+Requirement already satisfied: certifi in ./.venv/lib/python3.14/site-packages (from httpx) (2026.1.4)
+Requirement already satisfied: httpcore==1.* in ./.venv/lib/python3.14/site-packages (from httpx) (1.0.9)
+Requirement already satisfied: idna in ./.venv/lib/python3.14/site-packages (from httpx) (3.11)
+Requirement already satisfied: h11>=0.16 in ./.venv/lib/python3.14/site-packages (from httpcore==1.*->httpx) (0.16.0)
+Collecting langchain-core<2.0.0,>=1.2.10 (from langchain)
+  Downloading langchain_core-1.2.12-py3-none-any.whl.metadata (4.4 kB)
+Collecting langgraph<1.1.0,>=1.0.8 (from langchain)
+  Downloading langgraph-1.0.8-py3-none-any.whl.metadata (7.4 kB)
+Requirement already satisfied: pydantic<3.0.0,>=2.7.4 in ./.venv/lib/python3.14/site-packages (from langchain) (2.12.5)
+Collecting jsonpatch<2.0.0,>=1.33.0 (from langchain-core<2.0.0,>=1.2.10->langchain)
+  Using cached jsonpatch-1.33-py2.py3-none-any.whl.metadata (3.0 kB)
+Collecting langsmith<1.0.0,>=0.3.45 (from langchain-core<2.0.0,>=1.2.10->langchain)
+  Downloading langsmith-0.7.3-py3-none-any.whl.metadata (15 kB)
+Collecting tenacity!=8.4.0,<10.0.0,>=8.1.0 (from langchain-core<2.0.0,>=1.2.10->langchain)
+  Using cached tenacity-9.1.4-py3-none-any.whl.metadata (1.2 kB)
+Collecting uuid-utils<1.0,>=0.12.0 (from langchain-core<2.0.0,>=1.2.10->langchain)
+  Downloading uuid_utils-0.14.0-cp39-abi3-macosx_10_12_x86_64.macosx_11_0_arm64.macosx_10_12_universal2.whl.metadata (4.9 kB)
+Collecting jsonpointer>=1.9 (from jsonpatch<2.0.0,>=1.33.0->langchain-core<2.0.0,>=1.2.10->langchain)
+  Using cached jsonpointer-3.0.0-py2.py3-none-any.whl.metadata (2.3 kB)
+Collecting langgraph-checkpoint<5.0.0,>=2.1.0 (from langgraph<1.1.0,>=1.0.8->langchain)
+  Downloading langgraph_checkpoint-4.0.0-py3-none-any.whl.metadata (4.9 kB)
+Collecting langgraph-prebuilt<1.1.0,>=1.0.7 (from langgraph<1.1.0,>=1.0.8->langchain)
+  Downloading langgraph_prebuilt-1.0.7-py3-none-any.whl.metadata (5.2 kB)
+Collecting langgraph-sdk<0.4.0,>=0.3.0 (from langgraph<1.1.0,>=1.0.8->langchain)
+  Downloading langgraph_sdk-0.3.6-py3-none-any.whl.metadata (1.6 kB)
+Collecting xxhash>=3.5.0 (from langgraph<1.1.0,>=1.0.8->langchain)
+  Downloading xxhash-3.6.0-cp314-cp314-macosx_11_0_arm64.whl.metadata (13 kB)
+Collecting ormsgpack>=1.12.0 (from langgraph-checkpoint<5.0.0,>=2.1.0->langgraph<1.1.0,>=1.0.8->langchain)
+  Downloading ormsgpack-1.12.2-cp314-cp314-macosx_10_12_x86_64.macosx_11_0_arm64.macosx_10_12_universal2.whl.metadata (3.2 kB)
+Collecting orjson>=3.10.1 (from langgraph-sdk<0.4.0,>=0.3.0->langgraph<1.1.0,>=1.0.8->langchain)
+  Downloading orjson-3.11.7-cp314-cp314-macosx_15_0_arm64.whl.metadata (41 kB)
+Collecting requests-toolbelt>=1.0.0 (from langsmith<1.0.0,>=0.3.45->langchain-core<2.0.0,>=1.2.10->langchain)
+  Using cached requests_toolbelt-1.0.0-py2.py3-none-any.whl.metadata (14 kB)
+Collecting zstandard>=0.23.0 (from langsmith<1.0.0,>=0.3.45->langchain-core<2.0.0,>=1.2.10->langchain)
+  Downloading zstandard-0.25.0-cp314-cp314-macosx_11_0_arm64.whl.metadata (3.3 kB)
+Requirement already satisfied: annotated-types>=0.6.0 in ./.venv/lib/python3.14/site-packages (from pydantic<3.0.0,>=2.7.4->langchain) (0.7.0)
+Requirement already satisfied: pydantic-core==2.41.5 in ./.venv/lib/python3.14/site-packages (from pydantic<3.0.0,>=2.7.4->langchain) (2.41.5)
+Requirement already satisfied: typing-inspection>=0.4.2 in ./.venv/lib/python3.14/site-packages (from pydantic<3.0.0,>=2.7.4->langchain) (0.4.2)
+Collecting distro<2,>=1.7.0 (from openai)
+  Using cached distro-1.9.0-py3-none-any.whl.metadata (6.8 kB)
+Collecting jiter<1,>=0.10.0 (from openai)
+  Downloading jiter-0.13.0-cp314-cp314-macosx_11_0_arm64.whl.metadata (5.2 kB)
+Collecting sniffio (from openai)
+  Using cached sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+Collecting feedparser~=6.0.10 (from arxiv)
+  Downloading feedparser-6.0.12-py3-none-any.whl.metadata (2.7 kB)
+Collecting charset_normalizer<4,>=2 (from requests)
+  Using cached charset_normalizer-3.4.4-cp314-cp314-macosx_10_13_universal2.whl.metadata (37 kB)
+Collecting urllib3<3,>=1.21.1 (from requests)
+  Using cached urllib3-2.6.3-py3-none-any.whl.metadata (6.9 kB)
+Collecting sgmllib3k (from feedparser~=6.0.10->arxiv)
+  Downloading sgmllib3k-1.0.0.tar.gz (5.8 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting iniconfig>=1.0.1 (from pytest)
+  Using cached iniconfig-2.3.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting pluggy<2,>=1.5 (from pytest)
+  Using cached pluggy-1.6.0-py3-none-any.whl.metadata (4.8 kB)
+Requirement already satisfied: pygments>=2.7.2 in ./.venv/lib/python3.14/site-packages (from pytest) (2.19.2)
+Collecting cffi>=2.0.0 (from cryptography>=3.4.0->python-jose[cryptography])
+  Using cached cffi-2.0.0-cp314-cp314-macosx_11_0_arm64.whl.metadata (2.6 kB)
+Collecting pycparser (from cffi>=2.0.0->cryptography>=3.4.0->python-jose[cryptography])
+  Using cached pycparser-3.0-py3-none-any.whl.metadata (8.2 kB)
+Requirement already satisfied: six>=1.9.0 in ./.venv/lib/python3.14/site-packages (from ecdsa!=0.15->python-jose[cryptography]) (1.17.0)
+Collecting contourpy>=1.0.1 (from matplotlib>=3.8->mne)
+  Downloading contourpy-1.3.3-cp314-cp314-macosx_11_0_arm64.whl.metadata (5.5 kB)
+Collecting cycler>=0.10 (from matplotlib>=3.8->mne)
+  Using cached cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.22.0 (from matplotlib>=3.8->mne)
+  Downloading fonttools-4.61.1-cp314-cp314-macosx_10_15_universal2.whl.metadata (114 kB)
+Collecting kiwisolver>=1.3.1 (from matplotlib>=3.8->mne)
+  Using cached kiwisolver-1.4.9-cp314-cp314-macosx_11_0_arm64.whl.metadata (6.3 kB)
+Requirement already satisfied: pillow>=8 in ./.venv/lib/python3.14/site-packages (from matplotlib>=3.8->mne) (12.1.1)
+Collecting pyparsing>=3 (from matplotlib>=3.8->mne)
+  Using cached pyparsing-3.3.2-py3-none-any.whl.metadata (5.8 kB)
+Requirement already satisfied: python-dateutil>=2.7 in ./.venv/lib/python3.14/site-packages (from matplotlib>=3.8->mne) (2.9.0.post0)
+Collecting llvmlite<0.47,>=0.46.0dev0 (from numba>=0.51.2->umap-learn)
+  Using cached llvmlite-0.46.0-cp314-cp314-macosx_12_0_arm64.whl.metadata (5.0 kB)
+Collecting numpy<3,>=1.20 (from hdbscan)
+  Using cached numpy-2.3.5-cp314-cp314-macosx_14_0_arm64.whl.metadata (62 kB)
+Collecting platformdirs>=2.5.0 (from pooch>=1.5->mne)
+  Downloading platformdirs-4.9.1-py3-none-any.whl.metadata (4.7 kB)
+Requirement already satisfied: threadpoolctl>=3.2.0 in ./.venv/lib/python3.14/site-packages (from scikit-learn>=1.6->hdbscan) (3.6.0)
+Requirement already satisfied: setuptools in ./.venv/lib/python3.14/site-packages (from torch>=1.11.0->sentence-transformers) (82.0.0)
+Requirement already satisfied: sympy>=1.13.3 in ./.venv/lib/python3.14/site-packages (from torch>=1.11.0->sentence-transformers) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in ./.venv/lib/python3.14/site-packages (from torch>=1.11.0->sentence-transformers) (3.6.1)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in ./.venv/lib/python3.14/site-packages (from sympy>=1.13.3->torch>=1.11.0->sentence-transformers) (1.3.0)
+Requirement already satisfied: MarkupSafe>=2.0 in ./.venv/lib/python3.14/site-packages (from jinja2->mne) (3.0.3)
+Requirement already satisfied: typer>=0.23.1 in ./.venv/lib/python3.14/site-packages (from typer-slim->transformers<6.0.0,>=4.41.0->sentence-transformers) (0.23.1)
+Requirement already satisfied: click>=8.0.0 in ./.venv/lib/python3.14/site-packages (from typer>=0.23.1->typer-slim->transformers<6.0.0,>=4.41.0->sentence-transformers) (8.3.1)
+Requirement already satisfied: rich>=10.11.0 in ./.venv/lib/python3.14/site-packages (from typer>=0.23.1->typer-slim->transformers<6.0.0,>=4.41.0->sentence-transformers) (14.3.2)
+Requirement already satisfied: annotated-doc>=0.0.2 in ./.venv/lib/python3.14/site-packages (from typer>=0.23.1->typer-slim->transformers<6.0.0,>=4.41.0->sentence-transformers) (0.0.4)
+Requirement already satisfied: markdown-it-py>=2.2.0 in ./.venv/lib/python3.14/site-packages (from rich>=10.11.0->typer>=0.23.1->typer-slim->transformers<6.0.0,>=4.41.0->sentence-transformers) (4.0.0)
+Requirement already satisfied: mdurl~=0.1 in ./.venv/lib/python3.14/site-packages (from markdown-it-py>=2.2.0->rich>=10.11.0->typer>=0.23.1->typer-slim->transformers<6.0.0,>=4.41.0->sentence-transformers) (0.1.2)
+Using cached faiss_cpu-1.13.2-cp310-abi3-macosx_14_0_arm64.whl (3.5 MB)
+Downloading umap_learn-0.5.11-py3-none-any.whl (90 kB)
+Downloading mne-1.11.0-py3-none-any.whl (7.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.5/7.5 MB 6.8 MB/s  0:00:01
+Downloading antropy-0.1.9-py3-none-any.whl (18 kB)
+Using cached sqlalchemy-2.0.46-cp314-cp314-macosx_11_0_arm64.whl (2.2 MB)
+Downloading alembic-1.18.4-py3-none-any.whl (263 kB)
+Downloading aiosqlite-0.22.1-py3-none-any.whl (17 kB)
+Using cached python_multipart-0.0.22-py3-none-any.whl (24 kB)
+Using cached python_jose-3.5.0-py2.py3-none-any.whl (34 kB)
+Using cached rsa-4.9.1-py3-none-any.whl (34 kB)
+Using cached passlib-1.7.4-py2.py3-none-any.whl (525 kB)
+Downloading sentence_transformers-5.2.2-py3-none-any.whl (494 kB)
+Downloading langchain-1.2.10-py3-none-any.whl (111 kB)
+Downloading langchain_core-1.2.12-py3-none-any.whl (500 kB)
+Using cached jsonpatch-1.33-py2.py3-none-any.whl (12 kB)
+Downloading langgraph-1.0.8-py3-none-any.whl (158 kB)
+Downloading langgraph_checkpoint-4.0.0-py3-none-any.whl (46 kB)
+Downloading langgraph_prebuilt-1.0.7-py3-none-any.whl (35 kB)
+Downloading langgraph_sdk-0.3.6-py3-none-any.whl (88 kB)
+Downloading langsmith-0.7.3-py3-none-any.whl (325 kB)
+Using cached tenacity-9.1.4-py3-none-any.whl (28 kB)
+Downloading uuid_utils-0.14.0-cp39-abi3-macosx_10_12_x86_64.macosx_11_0_arm64.macosx_10_12_universal2.whl (601 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 601.8/601.8 kB 4.2 MB/s  0:00:00
+Downloading openai-2.21.0-py3-none-any.whl (1.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 3.6 MB/s  0:00:00
+Using cached distro-1.9.0-py3-none-any.whl (20 kB)
+Downloading jiter-0.13.0-cp314-cp314-macosx_11_0_arm64.whl (318 kB)
+Using cached tiktoken-0.12.0-cp314-cp314-macosx_11_0_arm64.whl (993 kB)
+Downloading rank_bm25-0.2.2-py3-none-any.whl (8.6 kB)
+Downloading biopython-1.86-cp314-cp314-macosx_11_0_arm64.whl (2.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.7/2.7 MB 3.7 MB/s  0:00:00
+Downloading arxiv-2.4.0-py3-none-any.whl (12 kB)
+Using cached requests-2.32.5-py3-none-any.whl (64 kB)
+Using cached charset_normalizer-3.4.4-cp314-cp314-macosx_10_13_universal2.whl (207 kB)
+Downloading feedparser-6.0.12-py3-none-any.whl (81 kB)
+Using cached urllib3-2.6.3-py3-none-any.whl (131 kB)
+Using cached pytest-9.0.2-py3-none-any.whl (374 kB)
+Using cached pluggy-1.6.0-py3-none-any.whl (20 kB)
+Downloading pytest_asyncio-1.3.0-py3-none-any.whl (15 kB)
+Downloading prometheus_client-0.24.1-py3-none-any.whl (64 kB)
+Using cached bcrypt-5.0.0-cp39-abi3-macosx_10_12_universal2.whl (495 kB)
+Using cached cryptography-46.0.5-cp311-abi3-macosx_10_9_universal2.whl (7.2 MB)
+Using cached cffi-2.0.0-cp314-cp314-macosx_11_0_arm64.whl (181 kB)
+Using cached ecdsa-0.19.1-py2.py3-none-any.whl (150 kB)
+Using cached iniconfig-2.3.0-py3-none-any.whl (7.5 kB)
+Using cached jsonpointer-3.0.0-py2.py3-none-any.whl (7.6 kB)
+Using cached lazy_loader-0.4-py3-none-any.whl (12 kB)
+Using cached matplotlib-3.10.8-cp314-cp314-macosx_11_0_arm64.whl (8.2 MB)
+Downloading contourpy-1.3.3-cp314-cp314-macosx_11_0_arm64.whl (273 kB)
+Using cached cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fonttools-4.61.1-cp314-cp314-macosx_10_15_universal2.whl (2.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.8/2.8 MB 7.5 MB/s  0:00:00
+Downloading kiwisolver-1.4.9-cp314-cp314-macosx_11_0_arm64.whl (64 kB)
+Using cached numba-0.63.1-cp314-cp314-macosx_12_0_arm64.whl (2.7 MB)
+Using cached llvmlite-0.46.0-cp314-cp314-macosx_12_0_arm64.whl (37.2 MB)
+Using cached numpy-2.3.5-cp314-cp314-macosx_14_0_arm64.whl (5.1 MB)
+Downloading orjson-3.11.7-cp314-cp314-macosx_15_0_arm64.whl (125 kB)
+Downloading ormsgpack-1.12.2-cp314-cp314-macosx_10_12_x86_64.macosx_11_0_arm64.macosx_10_12_universal2.whl (378 kB)
+Downloading pooch-1.9.0-py3-none-any.whl (67 kB)
+Downloading platformdirs-4.9.1-py3-none-any.whl (21 kB)
+Using cached pyasn1-0.6.2-py3-none-any.whl (83 kB)
+Downloading pynndescent-0.6.0-py3-none-any.whl (73 kB)
+Using cached pyparsing-3.3.2-py3-none-any.whl (122 kB)
+Using cached requests_toolbelt-1.0.0-py2.py3-none-any.whl (54 kB)
+Downloading xxhash-3.6.0-cp314-cp314-macosx_11_0_arm64.whl (30 kB)
+Downloading zstandard-0.25.0-cp314-cp314-macosx_11_0_arm64.whl (640 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 640.7/640.7 kB 4.7 MB/s  0:00:00
+Using cached decorator-5.2.1-py3-none-any.whl (9.2 kB)
+Using cached mako-1.3.10-py3-none-any.whl (78 kB)
+Using cached pycparser-3.0-py3-none-any.whl (48 kB)
+Using cached sniffio-1.3.1-py3-none-any.whl (10 kB)
+Building wheels for collected packages: hdbscan, sgmllib3k
+  Building wheel for hdbscan (pyproject.toml): started
+  Building wheel for hdbscan (pyproject.toml): finished with status 'done'
+  Created wheel for hdbscan: filename=hdbscan-0.8.41-cp314-cp314-macosx_10_15_universal2.whl size=1391136 sha256=7e30ff3474501d71b65fb561ef09f7416c23ce01721efcfd4f3c58705610f6e2
+  Stored in directory: /Users/arnav/Library/Caches/pip/wheels/86/1d/de/2234543f644a34649a430567dd4f49b4501e45c47111283c5c
+  Building wheel for sgmllib3k (pyproject.toml): started
+  Building wheel for sgmllib3k (pyproject.toml): finished with status 'done'
+  Created wheel for sgmllib3k: filename=sgmllib3k-1.0.0-py3-none-any.whl size=6091 sha256=e7245b291bc7469622a848ddcf683c26796309a10ccc578b276a6c81d4ba5a89
+  Stored in directory: /Users/arnav/Library/Caches/pip/wheels/e3/43/83/0f6e317d0698ac38ee6a5b6e214019c167057916a11bad91ab
+Successfully built hdbscan sgmllib3k
+Installing collected packages: sgmllib3k, passlib, zstandard, xxhash, uuid-utils, urllib3, tenacity, sqlalchemy, sniffio, python-multipart, pyparsing, pycparser, pyasn1, prometheus-client, pluggy, platformdirs, ormsgpack, orjson, numpy, Mako, llvmlite, lazy-loader, kiwisolver, jsonpointer, jiter, iniconfig, fonttools, feedparser, ecdsa, distro, decorator, cycler, charset_normalizer, bcrypt, aiosqlite, rsa, requests, rank-bm25, pytest, numba, jsonpatch, faiss-cpu, contourpy, cffi, biopython, alembic, tiktoken, requests-toolbelt, python-jose, pytest-asyncio, pooch, openai, matplotlib, langgraph-sdk, cryptography, arxiv, pynndescent, mne, langsmith, hdbscan, antropy, umap-learn, langchain-core, langgraph-checkpoint, langgraph-prebuilt, sentence-transformers, langgraph, langchain
+  Attempting uninstall: numpy
+    Found existing installation: numpy 2.4.2
+    Uninstalling numpy-2.4.2:
+      Successfully uninstalled numpy-2.4.2
+
+Successfully installed Mako-1.3.10 aiosqlite-0.22.1 alembic-1.18.4 antropy-0.1.9 arxiv-2.4.0 bcrypt-5.0.0 biopython-1.86 cffi-2.0.0 charset_normalizer-3.4.4 contourpy-1.3.3 cryptography-46.0.5 cycler-0.12.1 decorator-5.2.1 distro-1.9.0 ecdsa-0.19.1 faiss-cpu-1.13.2 feedparser-6.0.12 fonttools-4.61.1 hdbscan-0.8.41 iniconfig-2.3.0 jiter-0.13.0 jsonpatch-1.33 jsonpointer-3.0.0 kiwisolver-1.4.9 langchain-1.2.10 langchain-core-1.2.12 langgraph-1.0.8 langgraph-checkpoint-4.0.0 langgraph-prebuilt-1.0.7 langgraph-sdk-0.3.6 langsmith-0.7.3 lazy-loader-0.4 llvmlite-0.46.0 matplotlib-3.10.8 mne-1.11.0 numba-0.63.1 numpy-2.3.5 openai-2.21.0 orjson-3.11.7 ormsgpack-1.12.2 passlib-1.7.4 platformdirs-4.9.1 pluggy-1.6.0 pooch-1.9.0 prometheus-client-0.24.1 pyasn1-0.6.2 pycparser-3.0 pynndescent-0.6.0 pyparsing-3.3.2 pytest-9.0.2 pytest-asyncio-1.3.0 python-jose-3.5.0 python-multipart-0.0.22 rank-bm25-0.2.2 requests-2.32.5 requests-toolbelt-1.0.0 rsa-4.9.1 sentence-transformers-5.2.2 sgmllib3k-1.0.0 sniffio-1.3.1 sqlalchemy-2.0.46 tenacity-9.1.4 tiktoken-0.12.0 umap-learn-0.5.11 urllib3-2.6.3 uuid-utils-0.14.0 xxhash-3.6.0 zstandard-0.25.0

@@ -1,0 +1,208 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Scientific Dashboard Color Palette */
+  --aurora-teal: #14b8a6;
+  --aurora-cyan: #06b6d4;
+  --aurora-blue: #3b82f6;
+  --aurora-purple: #8b5cf6;
+  --aurora-indigo: #6366f1;
+  
+  /* Neutrals */
+  --aurora-white: #ffffff;
+  --aurora-gray-50: #f9fafb;
+  --aurora-gray-100: #f3f4f6;
+  --aurora-gray-200: #e5e7eb;
+  --aurora-gray-300: #d1d5db;
+  --aurora-gray-600: #4b5563;
+  --aurora-gray-700: #374151;
+  --aurora-gray-800: #1f2937;
+  --aurora-gray-900: #111827;
+  
+  /* Semantic Colors */
+  --aurora-success: #10b981;
+  --aurora-warning: #f59e0b;
+  --aurora-error: #ef4444;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+@layer base {
+  * {
+    @apply border-gray-200;
+  }
+  
+  body {
+    @apply bg-white text-gray-900 antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold;
+  }
+}
+
+@layer components {
+  /* Card Components - Clean Scientific Style */
+  .card {
+    @apply bg-white rounded-[14px] border border-gray-200 p-6 shadow-md hover:shadow-lg transition-shadow duration-200;
+  }
+  
+  .card-flat {
+    @apply bg-white rounded-[14px] border border-gray-200 p-6;
+  }
+  
+  .card-gradient {
+    @apply bg-gradient-to-br from-white to-gray-50 rounded-[14px] border border-gray-200 p-6 shadow-md;
+  }
+  
+  .card-highlight {
+    @apply bg-gradient-to-br from-teal-50 via-cyan-50 to-blue-50 rounded-[14px] border border-teal-200 p-6 shadow-md;
+  }
+  
+  /* Button Styles - Professional */
+  .btn-primary {
+    @apply bg-gradient-to-r from-teal-500 to-cyan-500 hover:from-teal-600 hover:to-cyan-600 text-white font-semibold py-2.5 px-5 rounded-xl transition-all duration-200 shadow-md hover:shadow-lg inline-flex items-center justify-center;
+  }
+  
+  .btn-secondary {
+    @apply bg-white hover:bg-gray-50 text-gray-700 font-semibold py-2.5 px-5 rounded-xl border-2 border-gray-300 hover:border-gray-400 transition-all duration-200 inline-flex items-center justify-center;
+  }
+  
+  .btn-accent {
+    @apply bg-gradient-to-r from-blue-500 to-purple-500 hover:from-blue-600 hover:to-purple-600 text-white font-semibold py-2.5 px-5 rounded-xl transition-all duration-200 shadow-md hover:shadow-lg inline-flex items-center justify-center;
+  }
+  
+  .btn-ghost {
+    @apply bg-transparent hover:bg-gray-100 text-gray-700 font-medium py-2 px-4 rounded-lg transition-colors duration-150 inline-flex items-center justify-center;
+  }
+  
+  /* Input Styles */
+  .input {
+    @apply bg-white border-2 border-gray-300 text-gray-900 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-teal-400 focus:border-teal-400 transition-all duration-150 placeholder:text-gray-400;
+  }
+  
+  /* Section Header - Infographic Style */
+  .section-header {
+    @apply bg-gradient-to-r from-teal-500 via-cyan-500 to-blue-500 text-white font-bold py-3 px-6 rounded-t-[14px] text-lg;
+  }
+  
+  .section-header-gradient {
+    @apply bg-gradient-to-r from-blue-500 via-cyan-500 to-purple-500 text-white font-bold py-3 px-6 rounded-t-[14px] text-lg;
+  }
+  
+  /* Panel Styles - Infographic Containers */
+  .panel {
+    @apply bg-white border-2 border-gray-200 rounded-[14px] overflow-hidden shadow-md;
+  }
+  
+  .panel-teal {
+    @apply bg-gradient-to-br from-teal-50 to-cyan-50 border-2 border-teal-200 rounded-[14px] p-5 shadow-sm;
+  }
+  
+  .panel-blue {
+    @apply bg-gradient-to-br from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-[14px] p-5 shadow-sm;
+  }
+  
+  .panel-purple {
+    @apply bg-gradient-to-br from-purple-50 to-pink-50 border-2 border-purple-200 rounded-[14px] p-5 shadow-sm;
+  }
+  
+  /* Metric Cards - Dashboard Style */
+  .metric-card {
+    @apply bg-white border border-gray-200 rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow duration-200;
+  }
+  
+  .metric-card-gradient {
+    @apply bg-gradient-to-br from-white to-gray-50 border border-gray-200 rounded-xl p-4 shadow-sm;
+  }
+  
+  /* Status Badges */
+  .badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold;
+  }
+  
+  .badge-success {
+    @apply bg-green-100 text-green-700 border border-green-200;
+  }
+  
+  .badge-warning {
+    @apply bg-amber-100 text-amber-700 border border-amber-200;
+  }
+  
+  .badge-error {
+    @apply bg-red-100 text-red-700 border border-red-200;
+  }
+  
+  .badge-info {
+    @apply bg-blue-100 text-blue-700 border border-blue-200;
+  }
+  
+  .badge-teal {
+    @apply bg-teal-100 text-teal-700 border border-teal-200;
+  }
+}
+
+@layer utilities {
+  /* Gradient Utilities - Scientific Theme */
+  .gradient-aurora {
+    background: linear-gradient(135deg, var(--aurora-teal), var(--aurora-cyan), var(--aurora-blue), var(--aurora-purple));
+  }
+  
+  .gradient-teal-cyan {
+    background: linear-gradient(135deg, var(--aurora-teal), var(--aurora-cyan));
+  }
+  
+  .gradient-blue-purple {
+    background: linear-gradient(135deg, var(--aurora-blue), var(--aurora-purple));
+  }
+  
+  .gradient-tri {
+    background: linear-gradient(135deg, var(--aurora-cyan), var(--aurora-blue), var(--aurora-purple));
+  }
+  
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, var(--aurora-teal), var(--aurora-cyan), var(--aurora-blue));
+  }
+  
+  .text-gradient-purple {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, var(--aurora-blue), var(--aurora-purple));
+  }
+  
+  /* Glass Effect - Minimal */
+  .glass-light {
+    @apply bg-white/80 backdrop-blur-sm border border-gray-200;
+  }
+  
+  /* Scientific Border Styles */
+  .border-gradient {
+    border: 2px solid transparent;
+    background-image: linear-gradient(white, white), 
+                      linear-gradient(135deg, var(--aurora-teal), var(--aurora-cyan));
+    background-origin: border-box;
+    background-clip: padding-box, border-box;
+  }
+  
+  /* Hover Effects */
+  .hover-lift {
+    @apply transition-transform duration-200 hover:-translate-y-1;
+  }
+  
+  .hover-glow-teal {
+    @apply transition-shadow duration-200 hover:shadow-teal-200 hover:shadow-lg;
+  }
+  
+  .hover-glow-blue {
+    @apply transition-shadow duration-200 hover:shadow-blue-200 hover:shadow-lg;
+  }
+}
