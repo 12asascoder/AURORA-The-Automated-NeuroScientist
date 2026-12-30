@@ -1,25 +1,30 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Abril_Fatface, Hanken_Grotesk, Newsreader } from 'next/font/google';
+import type { ReactNode } from 'react';
+import Footer from '@/components/site/Footer';
 import './globals.css';
-import { Providers } from './providers';
 
-const inter = Inter({ subsets: ['latin'] });
+const sans = Hanken_Grotesk({ subsets: ['latin'], variable: '--sans' });
+const serif = Newsreader({ subsets: ['latin'], weight: ['300'], variable: '--serif' });
+const fat = Abril_Fatface({ subsets: ['latin'], weight: '400', variable: '--fat' });
 
 export const metadata: Metadata = {
-  title: 'AURORA - Automated Neuroscientist',
-  description: 'Real-time cognitive state mapping and scientific discovery',
-  keywords: ['neuroscience', 'cognitive science', 'AI', 'brain mapping'],
+  title: { default: 'AURORA: read a brain recording, and see why', template: '%s | AURORA' },
+  description: 'AURORA decodes brain states from EEG, tests what it finds and shows the evidence. It runs in your browser, with no account or API key.',
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+const THEME = `document.documentElement.dataset.theme=(()=>{try{return localStorage.getItem('aurora-theme')}catch{}})()==='dark'?'dark':'light'`;
+
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>
-        <Providers>{children}</Providers>
+    <html lang="en" data-theme="light" suppressHydrationWarning className={`${sans.variable} ${serif.variable} ${fat.variable}`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME }} />
+      </head>
+      <body>
+        <a className="skip" href="#main">Skip to content</a>
+        {children}
+        <Footer />
       </body>
     </html>
   );

@@ -1,0 +1,48 @@
+{
+  "reactivity": {
+    "title": "Alpha rises when the eyes close",
+    "question": "Is alpha power at the back of the head higher with eyes closed than with eyes open?",
+    "supported": "Alpha power at the back of the head was {ratio} times as strong with eyes closed as with eyes open.",
+    "unclear": "Alpha power at the back of the head was {ratio} times as strong with eyes closed as with eyes open, a difference that could be chance.",
+    "opposite": "Alpha power at the back of the head was lower with eyes closed: {ratio} times the eyes-open level.",
+    "insufficient": "The recording needs at least 15 seconds each of eyes open and eyes closed.",
+    "hypothesis": "Visual areas idle in the alpha rhythm when input stops. If so, dimming the room with eyes open should raise alpha part of the way.",
+    "next": "Record eyes open and eyes closed again in alternating 30-second blocks.",
+    "reference": "Barry RJ et al. (2007). EEG differences between eyes-closed and eyes-open resting conditions. Clinical Neurophysiology 118:2765-2773.",
+    "doi": "10.1016/j.clinph.2007.07.028"
+  },
+  "lateral": {
+    "title": "Each hand quiets the opposite side",
+    "question": "Is the alpha-range rhythm over the motor strip weaker on the side opposite the hand being used or imagined?",
+    "supported": "The motor rhythm dropped on the side opposite the active hand, as expected. The C3/C4 power ratio differed {ratio}-fold between left and right hand.",
+    "unclear": "The C3/C4 power ratio differed {ratio}-fold between left and right hand, a difference that could be chance.",
+    "opposite": "The motor rhythm dropped on the same side as the active hand, the reverse of what is expected (ratio {ratio}).",
+    "insufficient": "The recording needs at least five separate windows each of left-hand and right-hand activity.",
+    "hypothesis": "Preparing one hand releases the motor cortex on the opposite side. If so, the side difference should grow with real movement compared to imagined movement.",
+    "next": "Collect more left-hand and right-hand trials in random order.",
+    "reference": "Pfurtscheller G, Lopes da Silva FH (1999). Event-related EEG/MEG synchronization and desynchronization: basic principles. Clinical Neurophysiology 110:1842-1857.",
+    "doi": "10.1016/S1388-2457(99)00141-8"
+  },
+  "desync": {
+    "title": "Hand activity suppresses the motor rhythm",
+    "question": "Is the alpha-range rhythm over both motor areas weaker during hand activity than at rest with eyes open?",
+    "supported": "The motor rhythm fell to {ratio} times its resting level during hand activity.",
+    "unclear": "The motor rhythm was {ratio} times its resting level during hand activity, a difference that could be chance.",
+    "opposite": "The motor rhythm rose to {ratio} times its resting level during hand activity, the reverse of what is expected.",
+    "insufficient": "The recording needs at least five separate windows each of hand activity and eyes-open rest.",
+    "hypothesis": "The motor rhythm marks a cortex that is ready but idle. If so, it should already fall in the second before a movement the person has planned.",
+    "next": "Add longer rest periods between movements so the rhythm can recover.",
+    "reference": "Pfurtscheller G, Lopes da Silva FH (1999). Event-related EEG/MEG synchronization and desynchronization: basic principles. Clinical Neurophysiology 110:1842-1857.",
+    "doi": "10.1016/S1388-2457(99)00141-8"
+  },
+  "peak": {
+    "title": "Peak alpha frequency",
+    "question": "What is this person's dominant alpha frequency with eyes closed?",
+    "measured": "The strongest rhythm at the back of the head was {hz} Hz with eyes closed.",
+    "insufficient": "The recording needs at least 15 seconds of eyes closed.",
+    "hypothesis": "Peak alpha frequency is a stable personal trait. If so, a second session on another day should land within about 0.3 Hz.",
+    "next": "Repeat the eyes-closed recording on another day and compare.",
+    "reference": "Klimesch W (1999). EEG alpha and theta oscillations reflect cognitive and memory performance: a review and analysis. Brain Research Reviews 29:169-195.",
+    "doi": "10.1016/S0165-0173(98)00056-3"
+  }
+}
