@@ -1,5 +1,12 @@
 # AURORA
 
+<a href="https://12asascoder.github.io/AURORA-The-Automated-NeuroScientist/">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="Documentation/images/banner-still.webp">
+    <img src="Documentation/images/banner.webp" width="100%" alt="A 3D brain whose colours follow a volunteer's real alpha rhythm. Read a brain recording in seconds, and see why.">
+  </picture>
+</a>
+
 Automated Unified Research & Observation for Robust Analysis.
 
 AURORA reads an EEG recording, decodes what the person was doing moment by moment, tests what it finds against known brain rhythms, and writes up the evidence. It runs entirely in your browser: no account, no API keys, and the recording never leaves your computer.
@@ -10,11 +17,15 @@ AURORA reads an EEG recording, decodes what the person was doing moment by momen
 
 ## What it does
 
+<img src="Documentation/images/decoding.svg" width="100%" alt="AURORA decoding a real 144-second recording, with its decoded states above the recording's own labels">
+
 - Decodes four states: eyes open, eyes closed, left hand, right hand (moved or imagined).
 - Runs four agents in order. Acquisition checks and repairs electrodes, manifold places each moment on a learned map, decoder names the state, and neuroscientist tests hypotheses.
 - Answers one question or all of them: what the person was doing, whether closed eyes raise alpha, the peak alpha frequency, whether hand activity quiets the motor rhythm, whether left and right hands differ, and whether the recording is clean enough.
 - Exports an illustrated report (PDF), an Excel workbook with charts, JSON, and plain text.
 - Checks itself: the Tests page runs known-answer tests in your browser.
+
+<img src="Documentation/images/agents.svg" width="100%" alt="The four agents in order: acquisition, manifold, decoder, neuroscientist">
 
 ## How well it works
 
