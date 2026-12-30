@@ -1,11 +1,13 @@
 // The browser engine must give the same answers as the Python engine that was evaluated.
 import assert from 'node:assert/strict';
-import { readdirSync, readFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { analyse } from '../lib/aurora/agents';
+import { CHECKS } from '../lib/aurora/checks';
 import { readEdf } from '../lib/aurora/edf';
 import { Model } from '../lib/aurora/engine';
-import { markdown } from '../lib/aurora/report';
+import { markdown, USE_CASES } from '../lib/aurora/report';
+import { json, workbook } from '../lib/aurora/xlsx';
 
 const bytes = (f: string) => new Uint8Array(readFileSync(f)).buffer as ArrayBuffer;
 const spec = JSON.parse(readFileSync('public/model/model.json', 'utf8'));
@@ -42,4 +44,28 @@ test('explains files it cannot read', () => {
   assert.throws(() => readEdf(new ArrayBuffer(10)), /not an EDF/);
   const cut = bytes(`public/samples/${sample}`).slice(0, 5000);
   assert.throws(() => readEdf(cut), /EDF/);
+});
+
+const names = readdirSync('public/samples').filter((f) => f.endsWith('.edf')).sort();
+const bench = { model, samples: new Map(names.map((f) => [f.slice(0, -4), bytes(`public/samples/${f}`)])), cache: new Map() };
+for (const c of CHECKS)
+  test(`lab check: ${c.name}`, () => {
+    const { pass, got: result } = c.run(bench);
+    assert.ok(pass, `expected ${c.expected}; got ${result}`);
+  });
+
+test('each use case reports only what was asked', () => {
+  for (const u of USE_CASES) {
+    const text = markdown({ id: 'x', name: 'Test', source: sample, created: 0, useCase: u.id, analysis: got }, 71);
+    assert.equal(text.match(/^### /gm)?.length ?? 0, u.findings.length, u.id);
+  }
+});
+
+test('exports a data sheet and JSON that hold the results', () => {
+  const e = { id: 'x', name: 'A & B <test>', source: sample, created: 0, analysis: got };
+  const file = workbook(e, spec);
+  assert.equal(String.fromCharCode(...file.slice(0, 2)), 'PK');
+  assert.doesNotMatch(new TextDecoder().decode(file), /undefined|NaN|B <test>/);
+  assert.deepEqual(JSON.parse(json(e, spec)).analysis.state, got.state);
+  if (process.env.KEEP) (mkdirSync(process.env.KEEP, { recursive: true }), writeFileSync(`${process.env.KEEP}/test.xlsx`, file));
 });

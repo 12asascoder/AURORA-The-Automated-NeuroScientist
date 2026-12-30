@@ -33,10 +33,11 @@ function Strings({ raw, still }: { raw: number[][]; still: boolean }) {
   const scan = useRef<THREE.Mesh>(null);
   const lines = useMemo(() => {
     const [low, high] = [new THREE.Color('#5a4fc4'), new THREE.Color('#ff9f00')];
-    return raw.map((ch, c) => {
-      const pts = ch.map((v, i) => new THREE.Vector3((i / (ch.length - 1) - 0.5) * 2.8, v * 0.075 + (c / 63 - 0.5) * 0.5, (c / 63 - 0.5) * -2.5));
+    return raw.flatMap((ch, c) => {
+      if (c % 3) return []; // every third channel, so single waves stay visible
+      const pts = ch.map((v, i) => new THREE.Vector3((i / (ch.length - 1) - 0.5) * 2.8, v * 0.06 + (c / 63 - 0.5) * 0.5, (c / 63 - 0.5) * -2.5));
       const color = low.clone().lerp(high, c / 63);
-      return new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color }));
+      return [new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color }))];
     });
   }, [raw]);
   useFrame(({ clock }) => {
@@ -107,7 +108,7 @@ export default function Story({ steps }: { steps: Step[] }) {
   return (
     <div className="story">
       <div className="story-stage">
-        <Stage label={`3D scene: ${steps[at].title}`} camera={[0, 0.7, 3.7]} fov={42}>
+        <Stage label={`3D scene: ${steps[at].title}`} camera={[0, 0.8, 4.4]} fov={42}>
           {demo && (
             <>
               <Scene on={at === 0} spin={-0.5} still={still}><Strings raw={demo.raw} still={still} /></Scene>

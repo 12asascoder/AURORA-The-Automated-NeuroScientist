@@ -89,6 +89,11 @@ def test_api_round_trip():
     assert client.get("/experiments").json()[0]["name"] == "Mine"
     assert client.get(f"/experiments/{eid}").json()["analysis"]["agreement"] == made.json()["analysis"]["agreement"]
     assert client.get(f"/experiments/{eid}/report").text.startswith("# Mine")
+    for u in client.get("/use-cases").json():
+        found = client.get(f"/experiments/{eid}", params={"use_case": u["id"]}).json()["analysis"]["findings"]
+        assert [f["key"] for f in found] == u["findings"]
+        assert client.get(f"/experiments/{eid}/report", params={"use_case": u["id"]}).text.count("\n### ") == len(found)
+    assert client.get(f"/experiments/{eid}?use_case=nope").status_code == 422
     assert client.delete(f"/experiments/{eid}").status_code == 204
     assert client.get(f"/experiments/{eid}").status_code == 404
     assert client.post("/experiments", files={"file": ("a.edf", b"nope")}).status_code == 422

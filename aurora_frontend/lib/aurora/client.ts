@@ -19,7 +19,12 @@ export interface Progress {
   done: number;
 }
 
-export function runAnalysis(buffer: ArrayBuffer, onProgress: (p: Progress) => void): Promise<Analysis> {
+export interface CheckUpdate {
+  id: string;
+  outcome?: { pass: boolean; got: string; ms: number };
+}
+
+function work<P, R>(job: { buffer?: ArrayBuffer; checks?: string[] }, onProgress: (p: P) => void): Promise<R> {
   return new Promise((resolve, reject) => {
     const worker = new Worker(new URL('./worker.ts', import.meta.url));
     const stop = (f: () => void) => (worker.terminate(), f());
@@ -29,9 +34,12 @@ export function runAnalysis(buffer: ArrayBuffer, onProgress: (p: Progress) => vo
       else stop(() => reject(new Error(data.message)));
     };
     worker.onerror = (e) => stop(() => reject(new Error(e.message || 'The analysis stopped unexpectedly.')));
-    worker.postMessage({ base: `${location.origin}${BASE}`, buffer }, [buffer]);
+    worker.postMessage({ base: `${location.origin}${BASE}`, ...job }, job.buffer ? [job.buffer] : []);
   });
 }
+
+export const runAnalysis = (buffer: ArrayBuffer, onProgress: (p: Progress) => void) => work<Progress, Analysis>({ buffer }, onProgress);
+export const runChecks = (checks: string[], onProgress: (u: CheckUpdate) => void) => work<CheckUpdate, void>({ checks }, onProgress);
 
 function store<T>(mode: IDBTransactionMode, act: (s: IDBObjectStore) => IDBRequest<T>): Promise<T> {
   return new Promise((resolve, reject) => {

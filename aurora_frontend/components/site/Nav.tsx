@@ -2,12 +2,15 @@ import Link from 'next/link';
 
 export default function Nav({ lab = false }: { lab?: boolean }) {
   return (
-    <header className="nav wrap">
+    <header className={`nav wrap ${lab ? 'lab-nav' : ''}`}>
       <Link className="logo" href="/">aurora</Link>
       <nav aria-label="Main">
         <ul>
           {lab ? (
-            <li><Link href="/experiments/">Your analyses</Link></li>
+            <>
+              <li><Link href="/experiments/">Your analyses</Link></li>
+              <li><Link href="/experiments/tests/">Tests</Link></li>
+            </>
           ) : (
             <>
               <li><a href="#dilemma">The dilemma</a></li>

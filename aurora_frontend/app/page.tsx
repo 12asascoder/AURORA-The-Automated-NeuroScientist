@@ -21,7 +21,7 @@ const STEPS: Step[] = [
   {
     agent: 'Acquisition agent', title: 'Decides which electrodes to trust',
     body: 'It matches your channels to the standard scalp positions, rejects loose or noisy ones, and rebuilds them from their neighbours. Caps with fewer than 64 electrodes work too.',
-    trained: `Learned from real channels with faults added on purpose. It ranks a faulty channel above a good one ${pct(m.quality_auc)} of the time.`,
+    trained: `Learned from real channels with faults added on purpose. It ranks a faulty channel above a good one ${(m.quality_auc * 100).toFixed(1)}% of the time.`,
   },
   {
     agent: 'Manifold agent', title: 'Finds where each moment belongs',
@@ -77,7 +77,7 @@ function Confusion({ m }: { m: Metrics }) {
             <th scope="row">{STATE_NAMES[i]}</th>
             {row.map((v, k) => {
               const share = v / row.reduce((a, b) => a + b, 0);
-              return <td key={k} style={{ background: `color-mix(in srgb, var(--marigold) ${Math.round(share * 85)}%, var(--raised))`, color: share > 0.45 ? '#1e1a2e' : undefined }}>{pct(share)}</td>;
+              return <td key={k} style={{ background: `color-mix(in srgb, var(--marigold) ${Math.round(share * 85)}%, var(--raised))`, color: share > 0.7 ? '#1e1a2e' : undefined }}>{pct(share)}</td>;
             })}
           </tr>
         ))}
@@ -135,7 +135,7 @@ export default function Home() {
         <section className="block wrap" id="results">
           <div className="split-head">
             <h2>Right {pct(m.streaming_accuracy)} of the time on people it has never met</h2>
-            <p className="lede">Guessing between four states would be right 25% of the time. We held back {m.people.test} volunteers from training and tested on them once.</p>
+            <p className="lede">Guessing between four states would be right 25% of the time. We held back {m.people.test} volunteers from training, tested on them once, and counted each state equally.</p>
           </div>
           <div className="results">
             <div>
@@ -170,8 +170,11 @@ export default function Home() {
 
         <section className="block wrap closing">
           <h2>Try it on a real recording</h2>
-          <p className="lede">Bring an EDF file, or start with one of three volunteers.</p>
-          <Link className="btn" href="/experiments/new/">Analyse a recording <ArrowRight size={18} aria-hidden /></Link>
+          <p className="lede">Bring an EDF file, or start with one of three volunteers. Ask everything at once or pick a single question.</p>
+          <div className="row">
+            <Link className="btn" href="/experiments/new/">Analyse a recording <ArrowRight size={18} aria-hidden /></Link>
+            <Link className="btn quiet" href="/experiments/tests/">Run the functionality tests</Link>
+          </div>
         </section>
       </main>
     </>

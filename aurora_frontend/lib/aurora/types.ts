@@ -116,5 +116,13 @@ export interface Experiment {
   name: string;
   source: string;
   created: number;
+  useCase?: string; // which question the person asked; absent means everything
   analysis: Analysis;
+}
+
+export interface UseCase {
+  id: string;
+  name: string;
+  about: string;
+  findings: Finding['key'][];
 }

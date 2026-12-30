@@ -1,6 +1,6 @@
 // AURORA's four agents. Each one uses models trained for its job and logs what it did.
 // Nothing here calls a language model or any outside service. Mirrors aurora_backend/agents.py.
-import { bandPower, channelIndex, clean, fill, FS, qualityFeatures, resample, spectrum, WINDOW, type Signal } from './dsp';
+import { align, bandPower, channelIndex, clean, fill, FS, qualityFeatures, resample, spectrum, WINDOW, type Signal } from './dsp';
 import { HOP, POSTERIOR, smooth, type Model } from './engine';
 import type { AgentName, Analysis, Finding, LogEntry, Norm, Recording } from './types';
 
@@ -71,9 +71,14 @@ function acquisition(c: Context) {
 }
 
 function manifold(c: Context) {
+  let aligned: Signal = [];
+  c.run('manifold', 'Align to this person', () => {
+    aligned = align(c.x);
+    return "Removed what is particular to this person's head and cap, without using any labels.";
+  });
   c.run('manifold', 'Encode windows', () => {
     c.starts.forEach((s, i) => {
-      const { z, p } = c.model.encode(c.x, s);
+      const { z, p } = c.model.encode(aligned, s);
       c.z.push(z);
       c.p.push(p);
       if (i % 20 === 0) c.progress(i / c.starts.length);

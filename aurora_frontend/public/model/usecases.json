@@ -1,0 +1,9 @@
+[
+  {"id": "full", "name": "Everything", "about": "Runs every test and shows the full result.", "findings": ["reactivity", "lateral", "desync", "peak"]},
+  {"id": "decode", "name": "What was the person doing?", "about": "Shows the decoded state for each moment and how well it matches your labels.", "findings": []},
+  {"id": "reactivity", "name": "Do closed eyes raise alpha?", "about": "Compares alpha at the back of the head with eyes closed and open. Needs at least 15 seconds of each.", "findings": ["reactivity"]},
+  {"id": "peak", "name": "What is the peak alpha frequency?", "about": "Measures the strongest rhythm at the back of the head. Needs at least 15 seconds with eyes closed.", "findings": ["peak"]},
+  {"id": "desync", "name": "Does hand activity quiet the motor rhythm?", "about": "Compares the rhythm over the motor areas during hand activity and rest. Needs at least 15 seconds of each.", "findings": ["desync"]},
+  {"id": "lateral", "name": "Do left and right hands differ?", "about": "Compares the two motor areas between left and right hand activity. Needs at least 15 seconds of each.", "findings": ["lateral"]},
+  {"id": "quality", "name": "Is the recording clean enough?", "about": "Checks each electrode and shows which ones were rejected or estimated.", "findings": []}
+]

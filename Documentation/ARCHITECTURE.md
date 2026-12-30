@@ -1,143 +1,36 @@
-# Aurora Architecture Documentation
+# How AURORA is built
 
-## System Overview
-
-Aurora is an automated neuroscientist platform that learns hierarchical cognitive manifolds from multimodal neural data using a multi-agent SpoonOS architecture with scientific RAG capabilities.
-
-## Core Architecture
+The website and the optional server load the same exported models from `aurora_frontend/public/model`. The website runs them in TypeScript in a Web Worker, and the server runs them in PyTorch. Tests require both to give the same answers.
 
 ```
-┌─────────────────────────────────────────────────────────────┐
-│                     Frontend Layer (Next.js)                 │
-│  3D Viz | Tree View | Heatmaps | RAG Overlay | Agent Logs   │
-└─────────────────────────────────────────────────────────────┘
-                              ▲
-                              │ WebSocket + REST
-                              ▼
-┌─────────────────────────────────────────────────────────────┐
-│                      API Layer (FastAPI)                     │
-│  /stream | /state | /report | /agents | /manifold          │
-└─────────────────────────────────────────────────────────────┘
-                              ▲
-                              │
-                              ▼
-┌─────────────────────────────────────────────────────────────┐
-│                   SpoonOS Agent Orchestrator                 │
-│  ┌──────────────┐ ┌──────────────┐ ┌──────────────┐        │
-│  │ Acquisition  │→│  Manifold    │→│   Decoder    │        │
-│  │    Agent     │ │    Agent     │ │    Agent     │        │
-│  └──────────────┘ └──────────────┘ └──────────────┘        │
-│                          ▲                                   │
-│                          │                                   │
-│                  ┌──────────────┐                           │
-│                  │Neuroscientist│                           │
-│                  │    Agent     │                           │
-│                  └──────────────┘                           │
-└─────────────────────────────────────────────────────────────┘
-                              ▲
-                              │
-        ┌─────────────────────┼─────────────────────┐
-        ▼                     ▼                     ▼
-┌──────────────┐    ┌──────────────┐    ┌──────────────┐
-│  Multimodal  │    │ Hierarchical │    │ Scientific   │
-│   Encoder    │    │   Manifold   │    │     RAG      │
-│   (PyTorch)  │    │    Engine    │    │   (FAISS)    │
-└──────────────┘    └──────────────┘    └──────────────┘
-        │                     │                     │
-        └─────────────────────┼─────────────────────┘
-                              ▼
-                    ┌──────────────┐
-                    │  Temporal    │
-                    │  Coherence   │
-                    └──────────────┘
-                              │
-                              ▼
-                    ┌──────────────┐
-                    │ Logarithmic  │
-                    │   Pruning    │
-                    └──────────────┘
-                              │
-                              ▼
-                    ┌──────────────┐
-                    │   SQLite     │
-                    │   Database   │
-                    └──────────────┘
+EDF file -> acquisition -> manifold -> decoder -> neuroscientist -> result, report, exports
 ```
 
-## Data Flow
+## The agents
 
-1. **Signal Acquisition** → AcquisitionAgent ingests multimodal streams
-2. **Embedding** → Encoder generates z_t ∈ R^D
-3. **Manifold Update** → ManifoldAgent updates cluster tree
-4. **Temporal Filtering** → Coherence module smooths transitions
-5. **Pruning** → Logarithmic search identifies most likely state
-6. **Decoding** → DecoderAgent outputs cognitive state + confidence
-7. **Scientific Grounding** → NeuroscientistAgent queries RAG for annotations
-8. **Visualization** → Frontend renders 3D manifold + reasoning traces
+| Agent | What it does | What was trained |
+|---|---|---|
+| Acquisition | Matches electrode names, resamples to 160 Hz, rejects bad electrodes, estimates missing ones, filters to 1-45 Hz | A logistic regression that spots faulty channels, trained on real channels with faults added |
+| Manifold | Aligns the signal to the person (whitening over the whole recording, without labels), then turns each 3-second window into 32 numbers and places it on a cluster tree | A 34,340-parameter convolutional network trained from scratch, a 3-level K-means tree, a 3-D view and a novelty threshold |
+| Decoder | Names the state and smooths it over time | The network's output layer, a temperature that keeps confidence honest, and state-to-state probabilities |
+| Neuroscientist | Runs permutation tests with a fixed random stream and compares the person with the training group | Group averages. The wording comes from `findings.json`, so it cannot invent a result |
 
-## Key Components
+No agent calls a language model or an outside service.
 
-### 1. Multimodal Encoder
-- **Input**: EEG (64ch), EMG, HRV, GSR, Eye tracking
-- **Architecture**: 1D CNN → Transformer → Cross-attention fusion
-- **Output**: 128D embedding with positional encoding
-- **Training**: Contrastive loss + temporal smoothness regularization
+## Evaluation
 
-### 2. Hierarchical Manifold
-- **Structure**: Dynamic cluster tree with HDBSCAN
-- **Operations**: Birth/death, merge/split, recursive subclustering
-- **Storage**: FAISS index for similarity search
-- **Complexity**: O(log N) average lookup
+People, not windows, were split: 71 for training, 15 for choosing settings and 20 for the final test. Confidence differs from accuracy by 2 percentage points on average on the test people. Three subjects (S088, S092, S100) were left out because they were recorded at a different rate.
 
-### 3. Temporal Coherence
-- **Model**: HMM-style transition prior with Kalman smoothing
-- **Function**: p(s_t | s_{t-1}) ∝ exp(-α · dist(s_t, s_{t-1}))
-- **Learning**: Online transition matrix updates
-- **Anti-jump**: Entropy penalty for rapid state changes
+If a file has no state labels, the tests group windows by the decoded states. The same signal is then used twice, which makes the p-values optimistic. The app and the reports say so.
 
-### 4. Logarithmic Pruning
-- **Method**: Beam search with likelihood scoring
-- **Complexity**: O(log N) vs O(N) exhaustive
-- **Adaptive**: Dynamic threshold based on confidence
-- **Output**: Top-K candidate states ranked
+## Where things are
 
-### 5. Scientific RAG
-- **Sources**: PubMed (5M abstracts), arXiv (100K papers)
-- **Pipeline**: Chunk → Embed (sentence-transformers) → FAISS
-- **Retrieval**: Cluster keywords → semantic search → rerank
-- **Output**: Citations, hypotheses, contradictions
-
-### 6. SpoonOS Agents
-- **Framework**: Tool-based deterministic reasoning
-- **Memory**: Persistent state across calls
-- **Communication**: Shared blackboard + message passing
-- **Logging**: Full trace for reproducibility
-
-## Performance Targets
-
-- **Latency**: <100ms end-to-end (signal → state)
-- **Throughput**: 100Hz sampling rate
-- **Scalability**: Handle 1M+ embedded points
-- **Accuracy**: >90% cluster stability over 1hr session
-
-## Security & Privacy
-
-- **Data**: Encrypted at rest (AES-256)
-- **API**: JWT authentication + rate limiting
-- **Compliance**: HIPAA-ready architecture
-- **Anonymization**: PII removal in embeddings
-
-## Deployment
-
-- **Backend**: Docker + Kubernetes
-- **Frontend**: Vercel/Netlify
-- **Database**: Persistent volume
-- **Monitoring**: Prometheus + Grafana
-- **CI/CD**: GitHub Actions
-
-## References
-
-- [HDBSCAN Clustering](https://hdbscan.readthedocs.io/)
-- [FAISS Similarity Search](https://github.com/facebookresearch/faiss)
-- [SpoonOS Framework](https://github.com/spoonos)
-- [PubMed API](https://www.ncbi.nlm.nih.gov/books/NBK25501/)
+| Path | Contents |
+|---|---|
+| `aurora_frontend/app` | Product page and lab pages |
+| `aurora_frontend/lib/aurora` | Browser engine: file reader, signal processing, network, agents, checks, exports |
+| `aurora_frontend/components/three` | 3-D brain and state map |
+| `aurora_frontend/public/model` | Trained models, wording and use cases |
+| `aurora_backend/aurora_backend` | The same engine in Python |
+| `aurora_backend/app` | REST API and live updates |
+| `aurora_backend/training` | Data download, training and export |

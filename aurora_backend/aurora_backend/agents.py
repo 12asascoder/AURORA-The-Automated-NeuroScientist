@@ -83,8 +83,15 @@ def acquisition(c: Context) -> None:
 
 
 def manifold(c: Context) -> None:
+    aligned = np.empty(0)
+
+    def align() -> str:
+        nonlocal aligned
+        aligned = dsp.align(c.x)
+        return "Removed what is particular to this person's head and cap, without using any labels."
+
     def encode() -> str:
-        c.z, c.p = c.model.encode(c.x, c.starts)
+        c.z, c.p = c.model.encode(aligned, c.starts)
         return f"Encoded each window as {c.z.shape[1]} numbers."
 
     def place() -> str:
@@ -93,6 +100,7 @@ def manifold(c: Context) -> None:
         return (f"Visited {len(set(leaf.tolist()))} of {len(c.model.leaves)} known clusters; "
                 f"{int(novel.sum())} windows look unlike the training data.")
 
+    c.run("manifold", "Align to this person", align)
     c.run("manifold", "Encode windows", encode)
     c.run("manifold", "Place on the map", place)
 

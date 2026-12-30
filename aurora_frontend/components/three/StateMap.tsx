@@ -6,7 +6,7 @@ import { useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import type { TreeNode } from '@/lib/aurora/types';
 
-export const STATE_COLORS = ['#3f7fe0', '#7a5ad0', '#ea5b2c', '#12a38b'];
+export const STATE_COLORS = ['#4aa3e8', '#8450d6', '#e8590c', '#0e8f7a'];
 export interface MapData {
   xyz: number[][];
   state: number[];
@@ -44,9 +44,9 @@ export default function StateMap({ map, tree, shown = [true, true, true, true], 
   });
 
   return (
-    <group>
+    <group scale={0.68}>
       <instancedMesh ref={dots} args={[undefined, undefined, map.xyz.length]} frustumCulled={false}>
-        <sphereGeometry args={[0.0125, 10, 8]} />
+        <sphereGeometry args={[0.017, 10, 8]} />
         <meshStandardMaterial roughness={0.5} transparent={dim} opacity={dim ? 0.35 : 1} depthWrite={!dim} />
       </instancedMesh>
       {branches.length > 0 && <Line points={branches} segments color="#8d86a3" lineWidth={1} transparent opacity={0.55} />}

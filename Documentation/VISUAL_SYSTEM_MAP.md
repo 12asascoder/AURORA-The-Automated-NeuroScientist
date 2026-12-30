@@ -1,3 +1,5 @@
+> **Historical.** This is the original design plan. It does not describe the current code: see [ARCHITECTURE.md](ARCHITECTURE.md).
+
 # 🎨 AURORA Visual System Map
 
 ```

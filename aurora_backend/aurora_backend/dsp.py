@@ -67,6 +67,18 @@ def clean(x: np.ndarray) -> np.ndarray:
     return np.clip(x / scale, -10, 10).astype(np.float32)
 
 
+def whitener(cov: np.ndarray) -> np.ndarray:
+    """Matrix that makes channels uncorrelated and equally strong, so different heads and caps look alike."""
+    w, v = np.linalg.eigh(cov)
+    return (v / np.sqrt(np.maximum(w, 0) + 0.02)) @ v.T
+
+
+def align(x: np.ndarray) -> np.ndarray:
+    """Remove what is particular to this person, using the whole recording and no labels."""
+    x = x.astype(float)
+    return np.clip(whitener(x @ x.T / x.shape[1]) @ x, -10, 10).astype(np.float32)
+
+
 def quality_features(x: np.ndarray) -> np.ndarray:
     """Per-channel features at FS, before cleaning, for the trained channel-quality model."""
     x = x - x.mean(1, keepdims=True)

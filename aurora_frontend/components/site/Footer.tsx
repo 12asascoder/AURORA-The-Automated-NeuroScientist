@@ -4,7 +4,7 @@ import ThemeToggle from './ThemeToggle';
 const REPO = 'https://github.com/12asascoder/AURORA-The-Automated-NeuroScientist';
 const COLUMNS = [
   { title: 'Product', links: [['How it works', '/#how'], ['Results', '/#results'], ['Limits', '/#limits']] },
-  { title: 'Lab', links: [['New analysis', '/experiments/new/'], ['Your analyses', '/experiments/']] },
+  { title: 'Lab', links: [['New analysis', '/experiments/new/'], ['Your analyses', '/experiments/'], ['Functionality tests', '/experiments/tests/']] },
   { title: 'Project', links: [['Source code', REPO], ['Training data', 'https://physionet.org/content/eegmmidb/1.0.0/'], ['Report a problem', `${REPO}/issues`]] },
 ];
 

@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import Trace from '@/components/lab/Trace';
 import Nav from '@/components/site/Nav';
+import { USE_CASES, findUseCase } from '@/lib/aurora/report';
 import { BASE, runAnalysis, saveExperiment, type Progress } from '@/lib/aurora/client';
 
 const MAX_MB = 200;
@@ -14,6 +15,7 @@ export default function NewAnalysis() {
   const [samples, setSamples] = useState<string[]>([]);
   const [progress, setProgress] = useState<Progress>();
   const [error, setError] = useState('');
+  const [asked, setAsked] = useState('full');
   const [over, setOver] = useState(false);
   const busy = useRef(false);
 
@@ -29,7 +31,7 @@ export default function NewAnalysis() {
     try {
       const analysis = await runAnalysis(await load(), setProgress);
       const id = crypto.randomUUID();
-      await saveExperiment({ id, name, source, created: Date.now(), analysis });
+      await saveExperiment({ id, name, source, created: Date.now(), useCase: asked, analysis });
       router.push(`/experiments/view/?id=${id}`);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
@@ -66,10 +68,18 @@ export default function NewAnalysis() {
         {progress ? (
           <section aria-live="polite">
             <h2 className="sub" style={{ marginTop: 0 }}>{progress.now ? `${progress.now}…` : 'Saving…'}</h2>
-            <div className="progress"><i style={{ width: `${Math.round(((progress.log.length + progress.done) / 9) * 100)}%` }} /></div>
+            <div className="progress"><i style={{ width: `${Math.round(((progress.log.length + progress.done) / 10) * 100)}%` }} /></div>
             <Trace log={progress.log} />
           </section>
         ) : (
+          <>
+          <fieldset className="cases">
+            <legend>What do you want to find out?</legend>
+            {USE_CASES.map((u) => (
+              <label key={u.id}><input type="radio" name="case" value={u.id} checked={asked === u.id} onChange={() => setAsked(u.id)} /><span>{u.name}</span></label>
+            ))}
+            <p className="muted" aria-live="polite">{findUseCase(asked).about}</p>
+          </fieldset>
           <div className="new">
             <label className={`drop ${over ? 'over' : ''}`}
               onDragOver={(e) => (e.preventDefault(), setOver(true))}
@@ -93,6 +103,7 @@ export default function NewAnalysis() {
               <p className="muted" style={{ marginTop: 18, fontSize: 15 }}>From the <a href="https://physionet.org/content/eegmmidb/1.0.0/">EEG Motor Movement/Imagery Dataset</a> on PhysioNet (Schalk et al. 2004, Goldberger et al. 2000), shared under ODC-BY.</p>
             </div>
           </div>
+          </>
         )}
       </main>
     </>

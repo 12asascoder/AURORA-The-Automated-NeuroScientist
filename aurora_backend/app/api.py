@@ -14,7 +14,7 @@ from aurora_backend import store
 from aurora_backend.agents import analyse
 from aurora_backend.edf import read_edf
 from aurora_backend.engine import BUNDLE, get_model
-from aurora_backend.report import markdown
+from aurora_backend.report import focus, markdown, use_cases
 
 MAX_BYTES = 200 * 1024 * 1024
 ORIGINS = ["http://localhost:3000", "http://127.0.0.1:3000"]
@@ -26,11 +26,14 @@ sio = socketio.AsyncServer(async_mode="asgi", cors_allowed_origins=ORIGINS)
 app = socketio.ASGIApp(sio, other_asgi_app=api)  # live updates at /socket.io
 
 
-def _find(experiment_id: str) -> dict[str, Any]:
+def _find(experiment_id: str, use_case: str = "full") -> dict[str, Any]:
     found = store.get(experiment_id)
     if not found:
         raise HTTPException(404, "Experiment not found.")
-    return found
+    try:
+        return focus(found, use_case)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
 
 
 async def _create(name: str, source: str, data: bytes) -> dict[str, Any]:
@@ -51,6 +54,12 @@ def model() -> dict[str, Any]:
     """What the models can decode and how they scored on people they never saw."""
     spec = get_model().spec
     return {"states": spec["states"], "channels": spec["channels"], "metrics": spec["metrics"]}
+
+
+@api.get("/use-cases")
+def questions() -> list[dict[str, Any]]:
+    """Questions you can ask; pass the id as ?use_case= when reading an experiment or its report."""
+    return use_cases()
 
 
 @api.get("/samples")
@@ -80,13 +89,13 @@ def experiments() -> list[dict[str, Any]]:
 
 
 @api.get("/experiments/{experiment_id}")
-def experiment(experiment_id: str) -> dict[str, Any]:
-    return _find(experiment_id)
+def experiment(experiment_id: str, use_case: str = "full") -> dict[str, Any]:
+    return _find(experiment_id, use_case)
 
 
 @api.get("/experiments/{experiment_id}/report", response_class=PlainTextResponse)
-def report(experiment_id: str) -> str:
-    return markdown(_find(experiment_id))
+def report(experiment_id: str, use_case: str = "full") -> str:
+    return markdown(_find(experiment_id, use_case))
 
 
 @api.delete("/experiments/{experiment_id}", status_code=204)

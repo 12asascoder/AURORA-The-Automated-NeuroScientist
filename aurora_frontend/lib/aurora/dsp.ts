@@ -109,6 +109,51 @@ export function clean(x: Signal, sos: number[][]): Signal {
   return out;
 }
 
+/** Eigenvalues and eigenvectors (columns) of a symmetric matrix, by cyclic Jacobi rotations. */
+function eigen(a: Float64Array[]): { w: number[]; v: Float64Array[] } {
+  const n = a.length;
+  const v = a.map((_, i) => Float64Array.from({ length: n }, (__, j) => Number(i === j)));
+  for (let sweep = 0; sweep < 30; sweep++) {
+    let off = 0;
+    for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) off += a[p][q] ** 2;
+    if (off < 1e-20) break;
+    for (let p = 0; p < n; p++)
+      for (let q = p + 1; q < n; q++) {
+        if (Math.abs(a[p][q]) < 1e-15) continue;
+        const theta = (a[q][q] - a[p][p]) / (2 * a[p][q]);
+        const t = (theta >= 0 ? 1 : -1) / (Math.abs(theta) + Math.hypot(theta, 1));
+        const c = 1 / Math.hypot(t, 1);
+        const s = t * c;
+        for (let k = 0; k < n; k++) [a[k][p], a[k][q]] = [c * a[k][p] - s * a[k][q], s * a[k][p] + c * a[k][q]];
+        for (let k = 0; k < n; k++) [a[p][k], a[q][k]] = [c * a[p][k] - s * a[q][k], s * a[p][k] + c * a[q][k]];
+        for (let k = 0; k < n; k++) [v[k][p], v[k][q]] = [c * v[k][p] - s * v[k][q], s * v[k][p] + c * v[k][q]];
+      }
+  }
+  return { w: a.map((row, i) => row[i]), v };
+}
+
+/** Make channels uncorrelated and equally strong over the whole recording, so different heads and caps look alike. */
+export function align(x: Signal): Signal {
+  const len = x[0].length;
+  const cov = x.map(() => new Float64Array(x.length));
+  for (let i = 0; i < x.length; i++)
+    for (let j = i; j < x.length; j++) {
+      let s = 0;
+      for (let t = 0; t < len; t++) s += x[i][t] * x[j][t];
+      cov[i][j] = cov[j][i] = s / len;
+    }
+  const { w, v } = eigen(cov);
+  const gain = w.map((e) => 1 / Math.sqrt(Math.max(e, 0) + 0.02));
+  return x.map((_, i) => {
+    const out = new Float64Array(len);
+    x.forEach((ch, j) => {
+      const m = gain.reduce((s, g, k) => s + v[i][k] * g * v[j][k], 0);
+      for (let t = 0; t < len; t++) out[t] += m * ch[t];
+    });
+    return out.map((e) => Math.max(-10, Math.min(10, e)));
+  });
+}
+
 /** Per-channel features, before cleaning, for the trained channel-quality model. */
 export function qualityFeatures(x: Signal): number[][] {
   const c = x.map((ch) => {

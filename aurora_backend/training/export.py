@@ -177,10 +177,7 @@ def main() -> None:
     bins = np.clip((top * 10).astype(int), 0, 9)
     ece = sum(abs((ps == ls)[bins == b].mean() - top[bins == b].mean()) * (bins == b).mean() for b in range(10) if (bins == b).any())
     few = np.array([c in "Fp1 Fp2 F7 F3 Fz F4 F8 T7 C3 Cz C4 T8 P7 P3 Pz P4 P8 O1 O2".split() for c in dsp.CHANNELS])
-    mix = torch.from_numpy(dsp.fill(np.eye(64), few, POS)).float().to(DEVICE)
-    with torch.no_grad():
-        p19 = np.concatenate([net(torch.einsum("ij,bjt->bit", mix, pools["test"].windows(grids["test"][0][i:i + 512])))[1]
-                              .argmax(1).cpu().numpy() for i in range(0, len(yt), 512)])
+    p19 = predict(net, pools["test"], grids["test"][0], pools["test"].aligners(few))[1].argmax(1)
     metrics = {
         "people": {k: len(v) for k, v in people.items()}, "test_people": people["test"], "windows": len(yt), "chance": 0.25,
         "balanced_accuracy": balanced(yt, pt), "streaming_accuracy": balanced(ls, ps),
